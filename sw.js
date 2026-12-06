@@ -1,8 +1,8 @@
-const CACHE_NAME = 'cozy-heart-pwa-v1';
+const CACHE_NAME = 'cozy-heart-pwa-v2';
 const APP_SHELL = [
   './', './index.html', './manifest.webmanifest',
   './cozy-heart-icon-192.png', './cozy-heart-icon-512.png',
-  './cozy-heart-loading.png'
+  './cozy-heart-icon-maskable-512.png'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

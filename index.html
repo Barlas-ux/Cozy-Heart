@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#24112f">
+<meta name="theme-color" content="#000000">
 <meta name="application-name" content="Cozy Heart">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -8,6 +8,14 @@
 <link rel="icon" href="cozy-heart-icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="cozy-heart-icon-512.png">
 <title>Cozy Heart</title>
+<style id="boot">html,body{margin:0;width:100%;height:100%;background:#000!important;overflow:hidden}
+#cozy-loading{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;background:#000;opacity:1;visibility:visible;transition:opacity .6s ease,visibility .6s ease}
+#cozy-loading img{height:min(52vh,52vw,340px);width:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 0 40px rgba(180,80,220,.35);animation:cozyPulse 2.4s ease-in-out infinite}
+#cozy-loading.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes cozyPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+#rot{display:none;position:fixed;inset:0;z-index:999998;background:#000;color:#fff;align-items:center;justify-content:center;text-align:center;font:16px sans-serif;padding:24px}
+@media (orientation:portrait){#rot{display:flex}}</style>
+<div id="cozy-loading" aria-hidden="true"><img src="cozy-heart-icon-512.png" alt=""></div><div id="rot">Telefonu yatay çevir</div>
 <style>body{margin:0;overflow:hidden;background:#17364f;color:#fff;font-family:sans-serif;user-select:none;touch-action:none}canvas{display:block}
 button{background:#3a2f4a;color:#fff;border:1px solid #e58;border-radius:8px;padding:7px 9px;margin:2px;font-size:13px}button.s{background:#c2497a}
 #hud{position:fixed;left:6px;top:6px;right:6px;display:flex;flex-wrap:wrap;gap:4px;pointer-events:none}#hud>div{background:#0009;border-radius:8px;padding:4px 8px;pointer-events:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:13px}
@@ -49,19 +57,8 @@ button.res{background:none;border:0;padding:0;margin:0 2px;vertical-align:middle
 
 /* Cozy Heart opening screen */
 html,body{width:100%;height:100%;margin:0;overscroll-behavior:none}
-#cozy-loading{position:fixed;inset:0;z-index:999999;display:flex;align-items:flex-end;justify-content:center;box-sizing:border-box;padding:0 max(7vw,22px) max(5.5vh,22px);background:#160d22 url('cozy-heart-loading.png') center center/cover no-repeat;opacity:1;visibility:visible;transition:opacity .65s ease,visibility .65s ease;overflow:hidden}
-#cozy-loading:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(17,7,29,.20) 76%,rgba(17,7,29,.72) 100%);pointer-events:none}
-#cozy-loading.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
-#cozy-loading .cozy-track{position:relative;width:min(560px,78vw);height:13px;padding:3px;border:2px solid #f1a0ec;border-radius:999px;background:rgba(34,12,49,.88);box-shadow:0 0 0 2px rgba(48,17,62,.85),0 0 18px rgba(235,102,222,.65),inset 0 2px 5px #100817;overflow:hidden}
-#cozy-loading .cozy-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#a84bd0 0%,#ee78c7 48%,#ffd0ed 100%);box-shadow:0 0 12px #f58bdd, inset 0 1px 2px rgba(255,255,255,.8);animation:cozy-fill 5s linear forwards}
-#cozy-loading .cozy-spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#ffd5f5;box-shadow:0 0 9px 3px #e879db;left:0;top:50%;transform:translate(-50%,-50%);animation:cozy-spark 5s linear forwards}
-@keyframes cozy-fill{to{width:100%}}
-@keyframes cozy-spark{to{left:100%}}
-@media (orientation:portrait){#cozy-loading{background-position:center center}}
-@media (prefers-reduced-motion:reduce){#cozy-loading .cozy-fill,#cozy-loading .cozy-spark{animation-duration:5s}}
 
 </style>
-<div id="cozy-loading" aria-hidden="true"><div class="cozy-track"><div class="cozy-fill"></div><span class="cozy-spark"></span></div></div>
 <canvas id="c"></canvas><div id="hud"><div id="env"></div></div><button id="gizle" class="res"></button><button id="tam" aria-label="Tam ekran"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABeCAYAAADc6BHlAAATsUlEQVR4Xu1dCXiU5bV+/yWZSWYmmckGgjhJ2AQ3LipavIrQqmj1IqUq1Upd6q3Xrd5erPfWWqWKFutVK9UqdbkWFJTiQl2oLBE3BERllc2QEQhknclkZrLM8vc5558/TMJMZvsnc58y7/PkSWCW//vO+b6zfeecD4gDRVHEeO/JIToSoZ3cH/FqampkQRACjl2u6qH24hlOlycERcgxpD8ISshmNYsHHW3LBEGoJRpOnjw5EOsjQqwXFEWRBEEIOhyu6tLiwjWm4jy74gdy5O8fSggQ8gBvm9/R0uabYrdbazVaRvtkVAZoH6irc1aV2kxrJDGv0uPxdgkCkV/JSZz+twDRL2Q2mwzBkL+uxemdUllp2xeLCUcxQHvjvn3OyvISU40gyJUulzsoy5KkKDniJwJBEBAIBINWa5GkKIG6plbv5KoqW100JvRiQA/xv3ZWlg8x1QBSZWdXd8BiMcoh2lqJPD0HlhGiCLS3dwaMhnwZCNY11XsnV405mgk9NNWIX1vbai8vNa2FItlDoVCgublV3rBuIwwGA0Ik4HKIC1EQ0dXVhQnfORNlZSUBURRlCEFHU4t3UnV1iSNyJzADeoi/vd5ePrR0rSDI9mAwGGh3t8t33vJLbN28HQajAQptgxziQhBFdHV24ZTTTsITTz8CS5ElIEmSrCgBR9PBlknVJw3pYYJw332KOGeOEKqvbbWbS0xrJVG2+3ydQbfbLd39n7/Gnl17YbNZEQzmiJ8MJEmE0+nCyNEjMO/xB1FUVBQsLDRKwVDA4Wn1ThpSXeIg2guKoghNTV0jjHnCSlnOszud7mB5ebG07NW3cd89czFkyCB0d/uTeXYOYeTn56G+vgFz5t6DGVddiqamtqDNViQFAn5Hp1+5oLzcsJccLaXxsGemxWqyNx32dMmyaCBJk2/Ih9GYH3PliyJJr5xa1sD6sY+RSFKDaEi0JJrKsiiROV8+2GzvbPDOFATjA+wJCxB9CCBEdn4opH4LmZza330hSRJ8vg4EA1F9i2MSBYUFLHZCffQk0VAz38mKF0lDE62J5kA4FCFA5B+gf4oKgBJU4HK3Yewpo2G1FfGXCsfyRqD1KgjYvmUnPB4vTKbCHoLHxBF69x8L6otQMISiYgvs1cNw/8N3YfSYEcfkao+G3815EuvXfYGGQ03sAyTqs/YbjIuEKIrweX0Yf+apeOr5eWERlbhldGQb8pKJMgcFFOnI9G6ix9NYVB3WG0dErjrGaO+JBlqY/33fHbwLrp5+M4qtloStxoQZ0KNsQiGWczQRknk0mXgmKk2E9Mb/JwQCQV4Gmt6kMcpy7zEGg8F+VzLNn8IO9CVEh87OLvXfSSBpBhBoN2jKhh7Yd+DRQJOhz9XudSAvP++oPUqr74TKofyeTKKrqxttLjcqBpUd9RhH3QGVKYoCWZYxdNhxCQ+F6JAs8QkpMYCgiZTmplb88bHnmQmxgnVkMTU3tvAu+OyTTSgoMPYKaxDRPW4vHvvTA7jg4knMXL0ZoX3nay+/hQXz/4KLLpvMokMjGo1xzd8/YoVKHj+Zjt+bel7UnRsOtuG2X9yIsvKSmPNOBGkzwO1ux+KFb8CQnxdzIERMZhAAS5GZiSFFHCzw63kynK2uRMacEjSl2NTYgrY2N5a+spwZoIHGQGOjRSQIMv9etuTtqM8iBnR1+zHrp1eqDEgjRJ8yAzSQHCwpsbLXF2sHRO4YTXRFWgna36eOOykl4iaDPbtqmdjWkuJeDCCQmIwcq63EGpMBFB2guaeLtBlAxKOBB4OqQk4HSqairWFfpaOjEwG/H6IkshPZ12nqC40hfUE7IJ6CThTpszBFRJPxG9d/leK39Q9VRAhod3vQ3OSEwZDPTCCdRD+pKE+9kBUG0E4hr7HvxEeMqtJrXr1Az6FnkuUzcnQVDtc3sh5wudrgcrYhEAhkjQlpi6BkQdveWGDExHPPxIc1n7Hu0FBcXJTs1yUMTV7fdOu1OG7IIFb65L/k5cl4/90PcHB/Pcdz4oklvTHgDCCQrU0ESFTm6gEyM7s6u/HKS8uwedN2WKxmKCEFXo8PZ00cjxVvO1XnLElHKl0MOANI5pIyfHPpuygtK1EZksFJq2algIZDjdi7ex8mTTkHH6z+FH966fesh2pWfYydO/ZmLbQ+4DqArAcSQRdcfD6kcHyJzk/V8EZ6VlQ0aMytGm7nZ1aPOAE/u20WBg0uR3lFKa64eho6vB1sVmZyIcTCgDOAQPKYvOHBQwfhzrtvxpChg1FoKmB5nCmoMasgTqg8Hj+46lLs+8bBj/ry8y3s/dJr2WBA5mYcA2pUtQMrV6yF0WhAS1Mrh7dPGTcWZRWlPSJDb2ixGpL5q9//CB+s+hiDh1Rg47ovseWrHRg0uCKm3Z9JDDgDNJlvNpuY2C8uWMwiyeP24LLLL2RTkcSR3quRgnBk/69a8SE2fb4ZZ549Hvf+8mEMGlymEp9O95ILZOqCjIqgyAhhX4JqMr/YVgRjgQHGQiO2bvk67FUnfs6QCOhZtMpJzEz74VTcducN+Ovi5RzHIaOAPd4sEJ+QOQYogNfr45WliZ1oSpYCYmQO0u9JkycyQfTWBfT8M88a1xPZdDndfGgS8AcyoviTge4M0EK1tKLfrVmMS6dfCFdrG5YsX8CWBzk/ROTIUASFCiRZwh8ffx4f1qzDV5u28Rz0sIq079j8xXZ8sPoTPDP/Jdwz+yEOe5Dij5V4MFDIiA6g0yVy7xsbmzH5gn+Fs7UNH9Ws41iMp92DvLw8JnphQQEEkeLvCltFH69dj+Wvr8DZ55yOl19/RheFrPkB8x6cj/WfbGJvm0Se1VqMQIB0jZpUEMsCZtFJr4ezRfSGLgyg1Uw/2mSJ+CRfn3t6EVqanTjnvAk4sP8w/rzoMbZCSPGSObhpw2bs2LqLlTB9trCwgH+bi8x6z5Nj/RReNpsL2eOl5/j9fpxgH8qJBtu27ORFoEVAaWFIooQOXweH8goLjT27hZii14FR2gygLexp9yLfoJ4H0OC6+divHX94di7qvtmPRf+3FGdPPB3tbi9O/Zex+N+nfssEnnHx9SySaDI0cVKWTIAMOGSkY9Sw+RGHj+JQh+ob0HC4icPUvlCIc2ApUkpzqG88jGtvuAIHvj2ET9auh8lciFDPHP26iK+0GVBQYMCEieORFz7xImMiEAzxSiMH6/hhQzDyxCosfH4pli5ejpGjq1nekx6Y9dOrMO+B+SyOtF1Ev+lwW2/QitaeEQlyCltbXPjNQ7OxY+tu7Nldi4Pf1uOuX93K8aqSUht/rr3dg7IyG8+N5ugPBHnu6SJlBmhbkCKLL7zyRNRxqNl1IbazZ99za6/30GvTZkzFkoWvY/OmbTCZTSyMyR/4/rQLwko43ekdQWdHF1tloiD0injSjqUxvrd8NSfT1tXux4iRlTBZTPjuhef2JJ699rfnYg6Gkt1SRcoMiESsEC4xSYvFsxIT1IwKDfS56hGV/BrpAXovibNx409OdT4xMXxkJbo6O1FQoOoZDeF0QTYOyCy9Y/ZNuO6mmfyylsmh5RL1hR56QBcGxBsIO2RSb09Hc9LmPvqrmETT48xVG9t9c2cnzFRtsUTmMuntmWvQhQHpIJqtn4nJJupTqFlzqYuUZJF1BmSC2NGQ6HMSfZ9eGDhW5xAVOQZkGTkGZBk5BmQZOQZkGTkGZBk5BmQZOQZkGTkGZBk5BmQZOQZkGTkGZBk5BmQZAxoNpVBv33AvndFycnT4jETtNpVayWd/iKxNi0zGjkwey0R1ZjwMKAO0yaq5Qerm0+PQJRH0F+Pn3CA6B9Ch6C5Z6MKAvkeS2jGfFlvXsiXovFU9hrTzOKm+mA7pvR7KqjBwkZ633Yepl01Rq2U4Zye9nEFtVb/z1kquC7jymml4582V2O84gM6ubsz+n1tw6rixnDBw4tiRnCRMj+yVOEY7V8sLihiOHgc3ujAg1kA0wnN6oiTii42buRzoxv+4BmecNQ4nnTIa1828HWXlpZxLREeA7rZ2rt/62e0/Ce+U9BiggWqZN6z7AqveW8vyTpJluNvcnAXxreMgXn35TXR4O7Hio1f5I5GdAKIdqeqFtBlAvdF2ff0Np31wAbYoYsNnX+Ki70/B0OMH8/9p5UiUl//igiV4eM6TnElBCVJUY8zF29zKQK1YpDwdQpqLvxeojQw9x2I2qYyVJXR2dMJeNQy7afygfhYi1n28ESaTifOXNBw+1Mj5Q3t21qJ8UBknndG8ThwzgvOI0kHKDNC29sGDDdwhREvMot1A2W9rV3+K3z1+L44bOgi7d37DGQeffboJe3Z9w8Vw1111O7+X/vaHW6KR6KLv3b5tdzpzigpuMsLJWWqzESEksMIPdAc4+erz9V9hv+MgXnx2MdcpUD8JMgaGj6rCyvfW4td3PYSKijK1jkyk5DM/lq9ehOrhJ3DbBTFFgzJlBmigQZotpp5KeVrB1JaA8kApGZZWz+K/vAGfx4dZN13F+TUkT7/6cjsWvrBU3SGyOgz6TXk7P75uBv9bzwQ5LZ2QmN6jsxSFx3ng23osWfgGHp1/P6698UoseGohfnHrb3D1rOkYVnk8CgqNMFvMPE+tkK87359wO5v+kDYDNHkZWeNFiUrt7V68tWwF535S7qWxzMY7453lq9jk/OTDDZx3qaV+dHd3c04Q1e1mwjKibDuqlCQGaMXZFosZj897hglcWT2MCb9j227+IcV85TWXc8eU5ctW9CR0acUjepWz6sKAvhBlkROdiJhWW3E4JzOI1199u2fgNHmSw7QyKQGKFDEpZ1phlFeqtw6gInBS8BaLCY0NzbzySTfR/9E4qYUOjYOsJUpb37u7Fg/d/wR+fte/443X3uW80Hh9kVJBRhhAK5xWmsEQrj4Jw1ZS3FMO2pOFHNa0T7/wCK/CQwcbWG8Q9DDztKztW35+PStPyta+fuYdaPQ1w2wpVPNUobbaobHQgqHVTWPdvnUXZl1xG+9I2jWJ5hYlg4yGIvoOmFaQmqGsdiWhiZHFQ+WjJlMBr77pU3/CRRoEPVcctakhwhZbizDu9JNRVlFyJG0yQtmoTTjIYwdnSGdCHEYiMzsgQZAHOnIU9W5owNtvrmST7s2/v9RD+ER7tsUDrewxJ40Mvy2E3867Gzu27cKMS25AeUUJgoHoNWnpOoGJIGsMoMm5XG4sWvY06vbtx5O//zO3DKPVOfbkUWwy6hkaIGZrMSZa4ccNHYzvXXQePv1wg1oTQJU6OmZjJ4qMiqD+QLKZZPJLz72Kt/66Al9s3IILLzmfiU+KWE/iq/pE9ai1dHSbrZiLRki5kpWmp7hLBllhAFdN+ny46ZYfY8bMy7h474ln52LCd8azhaJ1Y8wU2BcIhjB8VCUuvGQyp8bTDhkIkdMXWRFBFPehjuzf1h3Ae8tXobOzG+eefxZOO/1kyBluoKSVKFHo4+xzzsC+2v3sEA4+roLHNdDIyg7gOrJuPyZ99xxcf/M1vANo5VP1fLqxlXig3UWeOnVFJPzo2uncjJZ25DGzA7Q6sO1bd3KJEyle6h/R1NCC8kGZ6Reh2fnUJ4JCD1qTQbfbg6aGZg6DZMLOj4esiCCaKFXD/+GRBbztjQUFcLa4MObk0RljAMl4SRKw6IWlWPP+RyiyWnr6hlKcR5apzDYeufRH2gxQC52Tj9kTE6gCUf28yFWWmXZ6CNSioLyiDJZik9omIdz1MRvEZ+ssXZ6SUiOPMRUmkNdJJqf2mwqlMwVtjVx59eXq8/xHnp1NpLwDtOrHoiILx8wP7j8Ut3lrLKgRSpE7mowaMzyj9KA7D9JtV0lzlyR9OrqkxQBa/eRM0T0CGz7dxD3gYjU77Q9cCO32qLXCGQaZvNQimXRPqiFlYgC1Lk7185FImQEkw2klOZ1tfE/KNdf9UI08ptBHmc4P6HjwtPFq6+JUxFk8aN9ZWmbD9CsuUZ2vFDv10nfRCR8d0PB402g2lDQDtGNDNWIY4uyFex/8r3jzTxjcUDsT3UnC32mvOh6PPjUn4fHEQ0+/I75XIXkzKikGqKte7YyiR6w+GvSOAWUaNF5tzHSylqw1lTADiMNU5k+9N+lA499+MJUvXKDuIXSOe6yCHTwIeOv19zi7gs41ktENKgMUhPgnDuj0yO1qR+PhZnz5+daU5P0/I3j5sWUksSkd16OOoDczQEGoEDJERVH82mJWswh6r2wWQbKoKh+1kVQOYWiip+/qj8xzVTtzKSHIyGOaUyZI+CrDJe2u7hvNZhNfZUhmOTlXZLKVlKjNlCIflLE+//9kIH1JNCRaUvuJQCBEVxka2l3dDojyEqK9fP/9EObMMe6pr22dRJd5Wq0We1ubLzhh4hkS3WiRu8wzNWiXeRINJ0w8A0RTq9UiBYJ+h8cZcZkni6Dw/fG562z1QVLX2R4RLYokCELuQmcdkPSFzn2ZkLvSPD2kdKX5UUzY56wsLzHVCIJc6XK5g7IsSXHNqxwYHKoIBINWa5GkKIG6plbv5Kqqo++T5/dGo5mmE+rqnFWlNtMaScyrpHtw6brboy7NzaEP+L6akNlsMgRD/roWp3dKZaVtX+Q98pGIacprH3A4XNWlxYVrTMV5dsUPpNEg8JgAxfeEPMDb5ne0tPmm2O3W2ljEJ8QMRZBCrqmpkekLHLtcU4zG4hlOlycEJceCfiEoIZvVLLY0+JbZR1triYaCIKSebqEoStqnZscqEqHdPwDz+tpu3BQYBwAAAABJRU5ErkJggg==" alt="" style="width:40px;height:40px;display:block"></button><div id="ur"></div><div id="bar"></div><div id="cnt"><button id="invx" aria-label="kapat"></button><div id="invalt"></div></div><div id="msg"></div>
 <div id="p"><button id="kon">Konuş</button><button id="kul" class="rs" aria-label="Kullan"></button><button id="kos" class="rs" aria-label="Koş"></button></div><div id="joy"><div id="kol"></div></div><div id="kar"></div>
 <div id="d"><img id="pr" alt=""><b id="ad"></b><span id="kp"></span><p id="mt"></p><div id="se"></div><button id="ileri" aria-label="devam"></button></div>
@@ -425,7 +422,7 @@ let joyId=null;
 function joyOyna(e){const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/45,y=(e.clientY-r.top-r.height/2)/45;const u=Math.hypot(x,y);if(u>1){x/=u;y/=u}kol.style.transform='translate('+x*40+'px,'+y*40+'px)';jx=u<.2?0:x;jy=u<.2?0:y}
 function joyBirak(){joyId=null;jx=jy=0;kol.style.transform=''}
 joy.onpointerdown=e=>{joyId=e.pointerId;joy.setPointerCapture(joyId);joyOyna(e)};joy.onpointermove=e=>{if(e.pointerId===joyId)joyOyna(e)};joy.onpointerup=joy.onpointercancel=joy.onlostpointercapture=joyBirak;
-const g=c.getContext('2d');function boy(){c.width=innerWidth;c.height=innerHeight}onresize=boy;boy();
+const g=c.getContext('2d');const DPR=()=>Math.min(window.devicePixelRatio||1,2);function boy(){c.width=Math.round(innerWidth*DPR());c.height=Math.round(innerHeight*DPR());c.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%'}onresize=boy;boy();
 const temiz=(x,y)=>{if(!binaIc(x,y))return true;const r=.17;for(const [a,c] of [[r,0],[-r,0],[0,r],[0,-r]])if(engel.has(Math.floor(x+a)+','+Math.floor(y+c)))return false;return true};
 function adim(h,px,py){const ic=!free(h.x,h.y),ic2=h!==ben||!temiz(h.x,h.y),ok=(x,y)=>gecit(h.x,h.y,x,y)&&(ic2||temiz(x,y))&&(free(x,y)||(ic&&map[Math.floor(y)]&&map[Math.floor(y)][Math.floor(x)]!==undefined&&map[Math.floor(y)][Math.floor(x)]!==1));
 const dx=(px+py)/2,dy=(py-px)/2;let o=false;if(ok(h.x+dx,h.y)){h.x+=dx;o=true}if(ok(h.x,h.y+dy)){h.y+=dy;o=true}
@@ -459,7 +456,7 @@ if(is&&is.bitti&&t-is.t1>1000)is=null;
 sohbetPlanla(t);for(let i=1;i<5;i++){if(hero[i].ch)hero[i].moving=false;else gez(hero[i],i,dt,t)}for(const n of npc)if(n.ch)n.moving=false;else if(!(konusma&&konusma.npc===n))(n.ciftci?ciftciGez(n,dt,t):koyluGez(n,dt,t));
 ureme(t);ziyaretPlanla(t);for(const a of hayvan)if(a.yok<t)gez(a,-1,dt,t);
 for(const k in ek){const e=ek[k];if(e.su&&t-e.su>16000)e.olgun=true}
-const [cx,cy]=iso(ben.x,ben.y),z=Math.min(1,Math.max(.6,innerWidth/900));
+const [cx,cy]=iso(ben.x,ben.y),z=Math.min(1,Math.max(.55,innerHeight/560))*DPR();
 g.setTransform(1,0,0,1,0,0);g.fillStyle='#17364f';g.fillRect(0,0,c.width,c.height);g.setTransform(z,0,0,z,c.width/2-cx*z,c.height/2-cy*z);
 const acik=binaIc(ben.x,ben.y);if(acik){g.save();g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,c.width,c.height);g.restore()}
 for(let s=0;s<2*N-1&&!acik;s++)for(let x=0;x<N;x++){const y=s-x;if(y<0||y>=N)continue;const [a,b]=iso(x,y);if(Math.abs(a-cx)*z>c.width/2+TW*2||Math.abs(b-cy)*z>c.height/2+200)continue;const k=x+','+y,e=ek[k];let im=hazir.has(k)?tiles[1]:map[y][x]==5?dk.karo:tiles[map[y][x]];
@@ -1202,5 +1199,171 @@ hud();
     window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
   }
 })();
+</script>
+<style id="land">@media (orientation:landscape) and (max-height:540px){
+#hud{left:max(8px,calc(env(safe-area-inset-left) + 4px));top:max(4px,env(safe-area-inset-top));right:140px;gap:3px}
+#hud>div{font-size:12px;padding:2px 6px;gap:3px}
+#hud button,#hud .res img{font-size:12px}button.res img,#hud button.res img{height:24px}
+#bar{width:min(330px,38vw);bottom:max(4px,env(safe-area-inset-bottom))}
+#joy{transform:scale(.85);transform-origin:left bottom;left:max(14px,calc(env(safe-area-inset-left) + 8px));bottom:max(10px,env(safe-area-inset-bottom))!important}
+#p{transform:scale(.82);transform-origin:right bottom;right:max(10px,calc(env(safe-area-inset-right) + 6px));bottom:max(10px,env(safe-area-inset-bottom))!important}
+#yemb{right:max(10px,calc(env(safe-area-inset-right) + 6px))!important;bottom:78px!important;font-size:12px}
+#mbb{right:max(10px,calc(env(safe-area-inset-right) + 6px))!important;bottom:112px!important;font-size:12px}
+#gizle{right:max(8px,env(safe-area-inset-right))!important}
+#tam{right:max(8px,env(safe-area-inset-right))!important;top:44px!important}
+#muz{right:max(8px,env(safe-area-inset-right))!important;top:84px!important}
+#otb{bottom:auto!important;top:120px!important;right:max(8px,env(safe-area-inset-right))!important;font-size:11px}
+#padb{right:max(8px,env(safe-area-inset-right))!important;top:152px!important}
+#msg{top:22%;font-size:14px}
+#d{width:min(780px,84vw);bottom:4px}
+#pr{height:min(300px,40vh)}
+#cnt{width:min(520px,96vw,116vh);top:48%}
+body.k #padb,body.k #otb{display:none}
+#tf{width:min(250px,60vw);height:min(360px,88vh);bottom:8px;right:70px}
+#mk,#ur{max-height:90vh;width:min(470px,90vw)}
+#grid{width:min(210px,34vh)}
+}
+</style>
+<script>
+// ===== XBOX / GAMEPAD DESTEGI + TUS ATAMA =====
+(()=>{
+const LS='cozyPad1';
+const BN=['A','B','X','Y','LB','RB','LT','RT','View','Menü','L3','R3','D-Pad Yukarı','D-Pad Aşağı','D-Pad Sol','D-Pad Sağ','Xbox'];
+const bad=b=>b==null?'— Atanmadı —':(BN[b]||('Düğme '+b));
+const ACT=[
+['kullan','Kullan / Eylem'],['konus','Konuş / Gir / Çık / Bin'],['kos','Koş (basılı tut)'],['otur','Otur / Kalk'],
+['canta','Çanta'],['telefon','Telefon'],['uretim','Üretim / Mutfak'],['mobilya','Mobilya (evde)'],['besle','Hayvan besle'],
+['tohum','Tohum değiştir'],['cicek','Çiçek değiştir'],['sOnce','Önceki eşya yuvası'],['sSonra','Sonraki eşya yuvası'],
+['s1','Eşya yuvası 1'],['s2','Eşya yuvası 2'],['s3','Eşya yuvası 3'],['s4','Eşya yuvası 4'],['s5','Eşya yuvası 5'],
+['iptal','Geri / Kapat'],['menuOk','Menüde seç'],['menuGeri','Menüde geri']];
+const MENU=new Set(['menuOk','menuGeri']);
+const DEF={kullan:0,konus:1,otur:2,canta:3,sOnce:4,sSonra:5,besle:6,kos:7,uretim:8,telefon:9,mobilya:12,cicek:13,tohum:14,iptal:15,menuOk:0,menuGeri:1};
+let cfg;try{cfg=JSON.parse(localStorage.getItem(LS))}catch(e){}
+if(!cfg||!cfg.map)cfg={map:{...DEF},stick:'L',gizle:1};
+const kaydet=()=>{try{localStorage.setItem(LS,JSON.stringify(cfg))}catch(e){}};
+const KEYS={kullan:' ',konus:'e',otur:'c',canta:'i',telefon:'t',uretim:'m',mobilya:'b',besle:'f',tohum:'q',cicek:'7',s1:'1',s2:'2',s3:'3',s4:'4',s5:'5',iptal:'Escape'};
+const key=k=>{const o={key:k,bubbles:true};dispatchEvent(new KeyboardEvent('keydown',o));setTimeout(()=>dispatchEvent(new KeyboardEvent('keyup',o)),40)};
+const arrow=(k,on)=>dispatchEvent(new KeyboardEvent(on?'keydown':'keyup',{key:k,bubbles:true}));
+function cyc(d){const idx=hot.map((k,i)=>k?i:-1).filter(i=>i>=0);if(!idx.length)return;const act=tutulan||elde||alet;const p0=idx.indexOf(hot.indexOf(act));const p=p0<0?0:(p0+d+idx.length)%idx.length;slotKullan(idx[p])}
+const st=document.createElement('style');
+st.textContent='.padf{outline:3px solid #ffd54a!important;outline-offset:2px;box-shadow:0 0 14px #ffd54a!important}'+
+'#padb{position:fixed;right:8px;top:172px;z-index:6;font-size:11px}'+
+'#padp{display:none;position:fixed;z-index:40;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,94vw);max-height:92vh;overflow:auto;background:#221b2ef7;border:2px solid #e58;border-radius:12px;padding:8px 10px;box-sizing:border-box;text-align:left;font-size:13px}'+
+'#padp h3{margin:2px 0 4px;text-align:center}#padp .dur{text-align:center;font-size:12px;opacity:.85;margin-bottom:6px}'+
+'#padp .sat{display:flex;align-items:center;gap:8px;border-top:1px solid #fff2;padding:3px 0}#padp .sat span{flex:1}#padp .sat b{min-width:104px;text-align:center;color:#ffd6f3}#padp .sat button{margin:0;padding:4px 10px}'+
+'#padp .alt{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}'+
+'body.padmod #joy,body.padmod #p{opacity:0;pointer-events:none}';
+document.head.append(st);
+const pb=document.createElement('button');pb.id='padb';pb.textContent='Kumanda';document.body.append(pb);
+const pp=document.createElement('div');pp.id='padp';document.body.append(pp);
+let dinle=null,padAcik=false,sonPad=null;
+const aktif=()=>{const L=navigator.getGamepads?[...navigator.getGamepads()].filter(Boolean):[];return L.find(p=>p.connected&&p.mapping=='standard')||L.find(p=>p.connected)||null};
+function ciz(){const g_=aktif();pp.innerHTML='';
+const h=document.createElement('h3');h.textContent='Kumanda Ayarları';pp.append(h);
+const d=document.createElement('div');d.className='dur';d.textContent=g_?('Bağlı: '+g_.id.replace(/\(.*?\)/g,'').slice(0,48)):'Kumanda bağlı değil. Bluetooth ile eşleştirip herhangi bir düğmeye bas.';pp.append(d);
+for(const [id,ad] of ACT){const r=document.createElement('div');r.className='sat';const s=document.createElement('span');s.textContent=ad;const b=document.createElement('b');b.textContent=dinle===id?'Bir düğmeye bas…':bad(cfg.map[id]);
+const bt=document.createElement('button');bt.textContent=dinle===id?'İptal':'Ata';bt.onclick=()=>{dinle=dinle===id?null:id;ciz()};
+const sl=document.createElement('button');sl.textContent='Sil';sl.onclick=()=>{cfg.map[id]=null;kaydet();ciz()};
+r.append(s,b,bt,sl);pp.append(r)}
+const r2=document.createElement('div');r2.className='sat';const s2=document.createElement('span');s2.textContent='Hareket çubuğu';const b2=document.createElement('b');b2.textContent=cfg.stick=='L'?'Sol çubuk':'Sağ çubuk';
+const t2=document.createElement('button');t2.textContent='Değiştir';t2.onclick=()=>{cfg.stick=cfg.stick=='L'?'R':'L';kaydet();ciz()};r2.append(s2,b2,t2);pp.append(r2);
+const r3=document.createElement('div');r3.className='sat';const s3=document.createElement('span');s3.textContent='Kumanda kullanılırken ekran tuşlarını gizle';const b3=document.createElement('b');b3.textContent=cfg.gizle?'Açık':'Kapalı';
+const t3=document.createElement('button');t3.textContent='Değiştir';t3.onclick=()=>{cfg.gizle=cfg.gizle?0:1;kaydet();ciz()};r3.append(s3,b3,t3);pp.append(r3);
+const a=document.createElement('div');a.className='alt';
+const v=document.createElement('button');v.textContent='Varsayılana dön';v.onclick=()=>{cfg.map={...DEF};cfg.stick='L';kaydet();ciz()};
+const k=document.createElement('button');k.className='s';k.textContent='Kapat';k.onclick=padKapat;a.append(v,k);pp.append(a);
+const n=document.createElement('div');n.className='dur';n.style.marginTop='6px';n.textContent='Menülerde: sol çubuk / D-Pad ile gez, "Menüde seç" ile onayla. View + Menü birlikte basılınca bu ekran açılır.';pp.append(n)}
+function padAc(){if(padAcik)return;padAcik=true;dinle=null;pp.style.display='block';ciz()}
+function padKapat(){padAcik=false;dinle=null;pp.style.display='none';cur=null;kaydet()}
+pb.onclick=()=>{pb.blur();padAcik?padKapat():padAc()};
+addEventListener('gamepadconnected',e=>{try{mesaj('Kumanda bağlandı')}catch(_){}if(padAcik)ciz()});
+addEventListener('gamepaddisconnected',()=>{try{mesaj('Kumanda ayrıldı')}catch(_){}if(padAcik)ciz()});
+// --- ust katman tespiti ---
+const gor=e=>e&&e.isConnected&&getComputedStyle(e).display!='none'&&e.getBoundingClientRect().width>0;
+function katman(){
+ if(document.getElementById('cozy-loading'))return{t:'load'};
+ if(padAcik)return{t:'pad',el:pp};
+ const ust=[...document.body.children].filter(e=>e.style&&e.style.position=='fixed'&&parseInt(e.style.zIndex||0)>=20&&e!==pp&&gor(e));
+ if(ust.length)return{t:'fix',el:ust[ust.length-1]};
+ const mf=document.getElementById('mf');if(mf&&mf.style.display=='block')return{t:'mf',el:mf};
+ const bm=[...document.body.children].find(e=>e.style&&e.style.zIndex=='16'&&e!==mf&&e.querySelector&&e.querySelector('canvas')&&gor(e));if(bm)return{t:'mg',el:bm};
+ for(const id of ['mk','ur']){const e=document.getElementById(id);if(e&&e.style.display=='block')return{t:'panel',el:e}}
+ const cn=document.getElementById('cnt');if(cn&&cn.style.display=='block')return{t:'cnt',el:cn};
+ if(telAcik)return{t:'tel',el:document.getElementById('tf')};
+ if(konusma)return{t:'dlg',el:document.getElementById('d')};
+ return null}
+// --- gezinme ---
+let cur=null,curC=[0,0];
+const adaylar=el=>[...el.querySelectorAll('*')].filter(e=>{if(e.id=='ileri'||e.id=='invx')return false;if(!(e.tagName=='BUTTON'||e.tagName=='INPUT'||e.onclick))return false;
+ const cs=getComputedStyle(e);if(cs.display=='none'||cs.visibility=='hidden'||+cs.opacity<.05||cs.pointerEvents=='none')return false;
+ const r=e.getBoundingClientRect();return r.width>4&&r.height>4&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth});
+const mer=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+function odak(e){if(cur&&cur.classList)cur.classList.remove('padf');cur=e;if(e){e.classList.add('padf');curC=mer(e);try{e.scrollIntoView({block:'nearest',inline:'nearest'})}catch(_){}}}
+function gez(L,dx,dy){if(!L.length)return;if(!cur||!cur.isConnected||!L.includes(cur)){
+  if(cur&&!cur.isConnected){let b=null,bd=1e9;for(const e of L){const c=mer(e),d=Math.hypot(c[0]-curC[0],c[1]-curC[1]);if(d<bd){bd=d;b=e}}return odak(b)}
+  const s=[...L].sort((a,b)=>{const A=mer(a),B=mer(b);return(A[1]-B[1])||(A[0]-B[0])});return odak(s[0])}
+ const[cx,cy]=mer(cur);let best=null,bs=1e9;for(const e of L){if(e===cur)continue;const c=mer(e),vx=c[0]-cx,vy=c[1]-cy,al=dx?vx*dx:vy*dy;if(al<=2)continue;const pe=Math.abs(dx?vy:vx),sc=al+pe*2.2;if(sc<bs){bs=sc;best=e}}
+ if(best)odak(best)}
+function tamam(K){const L=K.el?adaylar(K.el):[];
+ if(K.t=='dlg'||K.t=='fix'||K.t=='pad'||L.length){if(!cur||!cur.isConnected||!L.includes(cur)){if(L.length){gez(L,0,0);}}
+  if(cur&&cur.isConnected&&L.includes(cur)){if(cur.tagName=='INPUT')cur.focus();else cur.click();return}}
+ if(K.t=='dlg')key(' ')}
+function geri(K){
+ if(K.t=='pad')return padKapat();
+ if(K.t=='mg'){const b=[...K.el.querySelectorAll('button')].find(b=>/ık|Çık|Kapat/i.test(b.textContent));if(b)b.click();return}
+ if(K.t=='mf'){const b=[...K.el.querySelectorAll('button')].find(b=>/Çık|Kapat/.test(b.textContent));if(b)b.click();return}
+ if(K.t=='dlg'||K.t=='fix'){const b=[...K.el.querySelectorAll('button')].find(b=>/^Hoş/i.test(b.textContent)||/^Dinledim/i.test(b.textContent));if(b)return b.click();if(K.t=='fix')return;return key('Escape')}
+ if(K.t=='panel'){const b=[...K.el.querySelectorAll('button')].find(b=>/^Kapat/.test(b.textContent));if(b)return b.click();K.el.style.display='none';return}
+ key('Escape')}
+// --- eylemler ---
+function yap(id){
+ if(id=='sOnce')return cyc(-1);if(id=='sSonra')return cyc(1);
+ if(id=='menuOk'||id=='menuGeri')return;
+ const k=KEYS[id];if(k)key(k)}
+const onc=new Array(20).fill(false);const tkr={};let hold=false,lastIn=0,jset=false,mgk={},ayarT=0;
+function frame(t){requestAnimationFrame(frame);
+ const gp=aktif();if(!gp){if(hold){hold=false}if(jset){jx=jy=0;jset=false}document.body.classList.remove('padmod');return}
+ const B=i=>{const b=gp.buttons[i];return !!b&&(b.pressed||b.value>.5)};
+ const down=gp.buttons.map((b,i)=>B(i));
+ const sol=[gp.axes[0]||0,gp.axes[1]||0],sag=[gp.axes[2]||0,gp.axes[3]||0],S=cfg.stick=='R'?sag:sol;
+ let any=down.some(Boolean)||Math.hypot(sol[0],sol[1])>.3||Math.hypot(sag[0],sag[1])>.3;
+ if(any){lastIn=t;if(cfg.gizle)document.body.classList.add('padmod')}
+ const K=katman();
+ // atama dinleme
+ if(padAcik&&dinle){for(let i=0;i<down.length;i++)if(down[i]&&!onc[i]){const gm=MENU.has(dinle);for(const o in cfg.map)if(o!=dinle&&cfg.map[o]===i&&MENU.has(o)===gm)cfg.map[o]=null;cfg.map[dinle]=i;dinle=null;kaydet();ciz();break}
+  for(let i=0;i<down.length;i++)onc[i]=down[i];return}
+ // View + Menu birlikte -> ayar
+ if(down[8]&&down[9]){if(t-ayarT>800){ayarT=t;padAcik?padKapat():padAc()}for(let i=0;i<down.length;i++)onc[i]=down[i];return}
+ if(K&&K.t=='load'){for(let i=0;i<down.length;i++)onc[i]=down[i];return}
+ if(!K&&cur)odak(null);
+ // hareket / gezinme
+ if(!K){
+  if(joyId===null){const dz=.22;let x=S[0],y=S[1];const u=Math.hypot(x,y);
+   if(u>dz){const m=Math.min(1,(u-dz)/(1-dz));const run=cfg.map.kos!=null&&down[cfg.map.kos];const mm=run?1:Math.min(m,.9);x=x/u*mm;y=y/u*mm;jx=x;jy=y;jset=true}
+   else if(jset){jx=jy=0;jset=false}}
+  for(const k in mgk){if(mgk[k]){arrow(k,false);mgk[k]=false}}
+ }else{
+  if(jset){jx=jy=0;jset=false}
+  if(K.t=='mg'){const dz=.35,m={ArrowLeft:S[0]<-dz,ArrowRight:S[0]>dz,ArrowUp:S[1]<-dz,ArrowDown:S[1]>dz};for(const k in m){if(!!mgk[k]!==m[k]){arrow(k,m[k]);mgk[k]=m[k]}}}
+  else{for(const k in mgk){if(mgk[k]){arrow(k,false);mgk[k]=false}}
+   const L=K.el?adaylar(K.el):[];if(L.length&&(!cur||!cur.isConnected||!L.includes(cur)))gez(L,0,0);const dirs=[[0,-1,down[12]||S[1]<-.6],[0,1,down[13]||S[1]>.6],[-1,0,down[14]||S[0]<-.6],[1,0,down[15]||S[0]>.6]];
+   for(const [dx,dy,on] of dirs){const id=dx+','+dy;if(on){if(!tkr[id]){tkr[id]=t+380;gez(L,dx,dy)}else if(t>tkr[id]){tkr[id]=t+120;gez(L,dx,dy)}}else tkr[id]=0}
+   if(cur&&!(cur.isConnected))odak(cur)}
+ }
+ // dugme olaylari
+ for(const [id] of ACT){const b=cfg.map[id];if(b==null)continue;const bas=down[b],eski=onc[b];if(K&&K.t!='mg'&&b>=12&&b<=15)continue;
+  if(id=='kos'){continue}
+  if(bas&&!eski){
+   if(K&&K.t!='mg'){
+     if(id=='menuOk')tamam(K);else if(id=='menuGeri'||id=='iptal')geri(K);else if(id=='canta'||id=='telefon'||id=='uretim')yap(id);
+   }else if(K&&K.t=='mg'){if(id=='menuGeri'||id=='iptal')geri(K)}
+   else if(!MENU.has(id))yap(id)}}
+ for(let i=0;i<down.length;i++)onc[i]=down[i]}
+requestAnimationFrame(frame);
+addEventListener('pointerdown',e=>{if(e.pointerType!='mouse')document.body.classList.remove('padmod')},true);
+addEventListener('touchstart',()=>document.body.classList.remove('padmod'),{capture:true,passive:true});
+window.__pad={cfg,DEF,ACT,katman};
+})();
+
 </script>
 </html>
