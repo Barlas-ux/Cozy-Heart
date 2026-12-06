@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.json">
 <link rel="icon" href="cozy-heart-icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="cozy-heart-icon-512.png">
 <title>Cozy Heart</title>
@@ -1197,15 +1197,18 @@ hud();
   setTimeout(finish,5000);
   const enterFullscreen=()=>{
     const root=document.documentElement;
-    if(!document.fullscreenElement && root.requestFullscreen){
-      try{const result=root.requestFullscreen();if(result&&result.catch)result.catch(()=>{});}catch(_e){}
+    const fs=document.fullscreenElement||document.webkitFullscreenElement;
+    if(!fs){
+      const req=root.requestFullscreen||root.webkitRequestFullscreen;
+      if(req){try{const result=req.call(root,{navigationUI:'hide'});if(result&&result.catch)result.catch(()=>{});}catch(_e){try{const r2=req.call(root);if(r2&&r2.catch)r2.catch(()=>{});}catch(_e2){}}}
     }
     if(screen.orientation&&screen.orientation.lock){
       try{const result=screen.orientation.lock('landscape');if(result&&result.catch)result.catch(()=>{});}catch(_e){}
     }
   };
-  window.addEventListener('pointerdown',enterFullscreen,{once:true,capture:true});
-  window.addEventListener('touchstart',enterFullscreen,{once:true,capture:true,passive:true});
+  // Tam ekrandan çıkılırsa (geri tuşu, kaydırma, uygulama değişimi) bir sonraki dokunuşta tekrar tam ekran olur.
+  // Tarayıcılar tam ekranı yalnızca dokunuş bittiğinde (pointerup/touchend/click) kabul eder.
+  ['pointerup','touchend','click'].forEach(ev=>window.addEventListener(ev,enterFullscreen,{capture:true,passive:true}));
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}),{once:true});
   }

@@ -1,6 +1,6 @@
-const CACHE_NAME = 'cozy-heart-pwa-v2';
+const CACHE_NAME = 'cozy-heart-pwa-v3';
 const APP_SHELL = [
-  './', './index.html', './manifest.webmanifest',
+  './', './index.html', './manifest.json',
   './cozy-heart-icon-192.png', './cozy-heart-icon-512.png',
   './cozy-heart-loading.png','./cozy-heart-icon-maskable-512.png'
 ];
